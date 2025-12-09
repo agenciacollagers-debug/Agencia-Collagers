@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bakatá - Collagers</title>
+     <!-- Esta línea añade el favicon -->
+    <link rel="icon" href="IMG/Favicon2.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- MENÚ -->
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo">COLLAGERS</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="nosotras.html" class="nav-link">Nosotras</a></li>
+        <!-- PROYECTO (DESPLEGABLE POR CLIC) -->
+        <li class="dropdown" data-name="proyecto">
+          <button type="button" class="drop-btn" aria-expanded="false">Proyectos ▾</button>
+          <ul class="drop-menu" aria-label="submenu proyecto">
+            <li><a href="bakata.html">Bakatá</a></li>
+          </ul>
+        </li>
+        <li><a href="contacto.html" class="nav-link">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+<!-- VIDEO -->
+  <section class="video-section">
+    <div class="video-wrap">
+      <video class="video" autoplay loop muted playsinline>
+        <source src="VIDEO/animación logo Bakatá.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </section>
+  <style>
+    /* =========================
+   MENÚ
+   ========================= */
+   * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, Arial; background: #faf9f8; color: #000000; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000000;
+      padding: 14px 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 50;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      background: #c46633;
+    }
+
+    /* active visual cuando se hace click (clase .active-link) */
+    .nav-links a.active-link {
+      background: #c46633;
+      color: #ffffff;
+    }
+
+    /* ===== DROPDOWNS ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-menu {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      background: white;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+      padding: 8px0;
+      display: none; /* oculto por defecto */
+      z-index: 100;
+    }
+
+    .drop-menu li {
+      list-style: none;
+    }
+
+    .drop-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.12s ease;
+    }
+
+    .drop-menu a:hover {
+      background: #6D6D30;
+    }
+
+    /* Mostrar cuando el contenedor .dropdown tenga la clase .open */
+    .dropdown.open .drop-menu {
+      display: block;
+    }
+
+    /* ===== RESPONSIVE BÁSICO ===== */
+    @media (max-width: 760px) {
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .navbar { padding: 12px 16px; }
+      .drop-menu { top: 40px; left: auto; right: 0; min-width: 150px; }
+    }
+    
+    /* =========================
+   VIDEO
+   ========================= */
+.video-section{
+  background:var(--white);
+  padding:30px 0;
+  display:flex;
+  justify-content:center;
+}
+.video-wrap{
+  width:100%;
+  max-width:950px;
+  border-radius:12px;
+  overflow:hidden; /* quita bordes visibles */
+}
+.video{
+  display:block;
+  width:100%;
+  height:auto;
+  border:0;
+  outline:0;
+  background:#ffffff;
+}
+/* ======================
+   MISIÓN / VISIÓN / VALORES
+======================= */
+
+.mvv-section {
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.mvv-card {
+  background: #244D46;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.mvv-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mvv-header h2 {
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+}
+
+.mvv-content {
+  background: #ffffffd8;
+  padding: 0 20px;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all .4s ease;
+}
+
+.mvv-content.open {
+  padding: 20px;
+  height: auto;
+  opacity: 1;
+}
+/* ========= FRASE ========= */
+
+.frase-section {
+  padding: 80px 40px;
+  text-align: center;
+  background: #2A7066;
+
+}
+
+.frase-section h2 {
+  max-width: 700px;
+  margin: auto;
+  font-size: 2rem;
+  color: #ffffff;
+}
+/* ========= contenido ========= */
+
+.contenido-section {
+  padding: 80px 40px;
+  text-align: center;
+  background: #18A08C;    
+
+}
+
+.contenido-section h2 {
+  max-width: 700px;
+  margin: auto;
+  font-size: 2rem;
+  color: #ffffff;
+}
+/* ==========================
+   GALERÍA DE PRODUCTOS  
+========================== */
+.productos-galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  justify-items: center;
+}
+
+/* Tarjeta */
+.producto-item {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px #0000002a;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Imagen sin recorte */
+.producto-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;   /* No recorta la imagen */
+}
+
+/* Botón */
+.ver-btn {
+  margin-top: 15px;
+  background: #CBE6E2;
+  color: #244D46;
+  padding: 10px 25px;
+  font-weight: bold;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.ver-btn:hover {
+  background: #244D46;
+  color: white;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media(max-width: 950px) {
+  .productos-galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 200px) {
+  .productos-galeria {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========= contenido2 ========= */
+
+.contenido2-section {
+  padding: 20px 20px;
+  text-align: center;
+  background: #2A7066;
+    
+
+}
+
+.contenido2-section h2 {
+  max-width: 700px;
+  margin: auto;
+  font-size: 2rem;
+  color: #ffffff;
+}
+.contenido2-section p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1rem;
+  color: #ffffff;
+}
+/* RESPONSIVO */
+@media (max-width: 750px) {
+  .dual-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========= FLIP CARDS ========= */
+
+.flip-section {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 0;
+  flex-wrap: wrap;
+}
+
+.flip-card {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  cursor: pointer;
+}
+
+.flip-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  position: absolute;
+  transition: opacity .3s;
+}
+
+.flip-card .back {
+  opacity: 0;
+}
+
+.flip-card.active .front {
+  opacity: 0;
+}
+
+.flip-card.active .back {
+  opacity: 1;
+}
+
+/* ========= CARRUSEL ========= */
+.carrosuel-section{
+  display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;     /* Centra verticalmente */
+  gap: 10px;               /* Espacio entre las imágenes */
+}
+.carousel-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 40px 40px;
+  background: #128371;
+    text-align: center;
+
+}
+
+.carousel {
+  width: 500px;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: absolute;
+  border-radius: 10px;
+ 
+}
+
+.slide.active {
+  display: block;
+}
+
+.car-btn {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  color: #ffffff;
+}
+  </style>
+  <!-- =============== FRASE =============== -->
+<section class="frase-section">
+    <h2>
+¡Nombrarlas es cuidarlas!    </h2>
+</section>
+<!-- ============================
+         MISIÓN / VISIÓN / SOMOS
+=============================== -->
+<section class="mvv-section">
+
+  <!-- SOMOS -->
+  <div class="mvv-card">
+    <div class="mvv-header">
+      <h2>¿Quiénes somos?</h2>
+      <button class="toggle-btn">⮟</button>
+    </div>
+
+    <div class="mvv-content">
+      <p>
+Bakatá aborda la visibilidad y divulgación de la flora endémica de los Cerros Orientales de Bogotá, a través del diseño gráfico, 
+la ilustración y la educación ambiental. El eje central es transformar el conocimiento científico sobre especies únicas de la ciudad en 
+experiencias editoriales, gráficas y digitales; que fortalezcan la identidad cultural y ecológica de los habitantes.
+
+      </p>
+    </div>
+  </div>
+
+  <!-- MISIÓN -->
+  <div class="mvv-card">
+    <div class="mvv-header">
+      <h2>Misión</h2>
+      <button class="toggle-btn">⮟</button>
+    </div>
+
+    <div class="mvv-content">
+      <p>
+     Usar el diseño gráfico como herramienta educativa y de transformación, difundiendo el conocimiento sobre la biodiversidad de los Cerros 
+     Orientales de Bogotá; que se encuentra en el Jardin Botánico y fortaleciendo la identidad natural y cultural de la ciudad.
+      </p>
+    </div>
+  </div>
+
+  <!-- VISIÓN -->
+  <div class="mvv-card">
+    <div class="mvv-header">
+      <h2>Visión</h2>
+      <button class="toggle-btn">⮟</button>
+    </div>
+
+    <div class="mvv-content">
+      <p>
+    Convertir a Bakatá en un referente de comunicación ambiental visual, 
+    integrando ciencia, arte y diseño para inspirar nuevas formas de valorar, cuidar y aprender del entorno natural urbano.
+
+      </p>
+    </div>
+  </div>
+  <!-- =============== contenido =============== -->
+<section class="contenido-section">
+    <h2>
+Productos Principales   </h2>
+</section>
+<br>
+<!-- =============== GALERÍA DE PRODUCTOS =============== -->
+<section class="productos-galeria">
+
+    <div class="producto-item">
+        <img src="IMG/4.png" alt="Producto 1">
+        <a href="https://anyflip.com/zpbud/ntei/" class="ver-btn">Ver más</a>
+    </div>
+
+    <div class="producto-item">
+        <img src="IMG/Mockup3.png" alt="Producto 2">
+        <a href="https://anyflip.com/zpbud/zdka/" class="ver-btn">Ver más</a>
+    </div>
+
+    <div class="producto-item">
+        <img src="IMG/LIBRO2.png" alt="Producto 3">
+        <a href="https://anyflip.com/zpbud/edtw/" class="ver-btn">Ver más</a>
+    </div>
+
+</section>
+
+<br>
+  <!-- =============== contenido =============== -->
+<section class="contenido2-section">
+    <h2>
+Modelado 3D  </h2>
+<br>
+<p>Dale click a la imagen y esanea cada uno de los QR. Conocerás un poco más de ellas en el libro.</p>
+<br>
+<p>¡Disfruta el Bakatáverso!</p>
+
+</section>
+
+<!-- =============== CARDS CON CAMBIO DE IMAGEN =============== -->
+<section class="flip-section">
+
+    <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/descarga.jpg" class="front">
+        <img src="IMG/Ageratina1.png" class="back">
+    </div>
+
+    <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/Baccharis1.jpg" class="front">
+        <img src="IMG/Baccharis.png" class="back">
+    </div>
+
+    <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/Symplocos.png" class="front">
+        <img src="IMG/Symplocos1.png" class="back">
+    </div>
+      <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/Bucquetia1.jpg" class="front">
+        <img src="IMG/Bucquetia.png" class="back">
+    </div>
+    <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/frailejon.jpg" class="front">
+        <img src="IMG/Espeletia.png" class="back">
+    </div>
+
+    <div class="flip-card" onclick="flip(this)">
+        <img src="IMG/berberis.jpg" class="front">
+        <img src="IMG/Berberis G1.png" class="back">
+    </div>
+
+</section>
+
+<!-- =============== CARRUSEL DE TRABAJOS =============== -->
+<section class="carousel-section">
+
+    <button class="car-btn" onclick="moveSlide(-1)">&#10094;</button>
+
+    <div class="carousel">
+        <h1>Trabajos</h1>
+        <br>
+        <img src="IMG/papeleria_corporativa-removebg-preview.png" class="slide active">
+        <img src="IMG/Brochure_Mockup_bakatá-removebg-preview.png" class="slide">
+        <img src="IMG/Libro_Mockup_bakatá-removebg-preview.png" class="slide">
+                <img src="IMG/Separador_Mockup_bakatá-removebg-preview.png" class="slide">
+                                <img src="IMG/Sticker mockup bakatá.png" class="slide">
+        <img src="IMG/Revista_Mockup_bakatá-removebg-preview.png" class="slide">
+        <img src="IMG/empaque bakatá.png" class="slide">
+        <img src="IMG/Calendario_Mockup_bakatá-removebg-preview.png" class="slide">
+
+
+    </div>
+
+    <button class="car-btn" onclick="moveSlide(1)">&#10095;</button>
+
+</section>
+
+</section>
+  <!-- CARRUSEL -->
+<div class="carousel-container">
+  <div class="carousel-track">
+    <img src="IMG/logo sena.png" alt="logo1">
+    <img src="IMG/logo campesenaaa.png" alt="l0go2">
+    <img src="IMG/logo cenigraf.png" alt="logo3">
+    <!-- Duplicados para efecto infinito -->
+       <img src="IMG/logo sena.png" alt="logo1">
+    <img src="IMG/logo campesenaaa.png" alt="logo2">
+    <img src="IMG/logo cenigraf.png" alt="logo3">
+  </div>
+  </div>
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/573222327404" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chatear por WhatsApp">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+</a>
+</div>
+<!-- ============================
+             FOOTER
+=============================== -->
+  <footer class="footer">
+      <img src="IMG/Favicon.png" class="footer-logo">
+    <div class="cointaner">
+  <p>© 2025 Collagers. Todos los derechos reservados.</p>
+  <br>
+  <p>¡Fuimos, Somos y Seremos Collagers!</p>
+   <br>
+  <p>agenciacollagers@gmail.com</p>
+ <div class="social-icons">
+    <a href="https://www.instagram.com/agenciacollagers?igsh=N3B3NWdheTMzaXZo" target="_blank">
+      <ion-icon name="logo-instagram"></ion-icon>
+    </a>
+
+    <a href="https://wa.me/573222327404" target="_blank">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </a>
+
+    
+  </div>
+  </div>
+</footer>
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+<!-- ============================
+             SCRIPT
+=============================== -->
+<script>
+// NAVBAR SCROLL EFFECT
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector(".navbar");
+  window.scrollY > 50 ? nav.classList.add("scrolled") : nav.classList.remove("scrolled");
+});
+
+// DROPDOWNS
+document.querySelectorAll(".dropdown").forEach(drop => {
+  const btn = drop.querySelector(".drop-btn");
+  btn.addEventListener("click", () => {
+    drop.classList.toggle("open");
+  });
+});
+
+// ACORDEÓN MISIÓN / VISIÓN / SOMOS
+document.querySelectorAll(".mvv-card").forEach(card => {
+  const btn = card.querySelector(".toggle-btn");
+  const content = card.querySelector(".mvv-content");
+
+  btn.addEventListener("click", () => {
+    content.classList.toggle("open");
+  });
+});
+
+function flip(card) {
+    card.classList.toggle("active");
+}
+
+let current = 0;
+function moveSlide(dir) {
+    const slides = document.querySelectorAll(".slide");
+    slides[current].classList.remove("active");
+    current = (current + dir + slides.length) % slides.length;
+    slides[current].classList.add("active");
+}
+
+
+</script>
+
+</body>
+</html>
+
+
+
+

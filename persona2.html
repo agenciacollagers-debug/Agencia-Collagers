@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perfil-Collagers</title>
+    <link rel="icon" href="IMG/Favicon.png">
+</head>
+<body>
+
+  <!-- MENÚ -->
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo">COLLAGERS</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="nosotras.html" class="nav-link">Nosotras</a></li>
+        <!-- PROYECTO (DESPLEGABLE POR CLIC) -->
+        <li class="dropdown" data-name="proyecto">
+          <button type="button" class="drop-btn" aria-expanded="false">Proyectos ▾</button>
+          <ul class="drop-menu" aria-label="submenu proyecto">
+            <li><a href="bakata.html">Bakatá</a></li>
+          </ul>
+        </li>
+        <li><a href="contacto.html" class="nav-link">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<style>
+/* =========================
+   MENÚ
+   ========================= */
+   * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, Arial; background: #faf9f8; color: #222; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000000;
+      padding: 14px 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 50;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      background: #c46633;
+    }
+
+    /* active visual cuando se hace click (clase .active-link) */
+    .nav-links a.active-link {
+      background: #c46633;
+      color: #ffffff;
+    }
+
+    /* ===== DROPDOWNS ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-menu {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      background: white;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+      padding: 8px0;
+      display: none; /* oculto por defecto */
+      z-index: 100;
+    }
+
+    .drop-menu li {
+      list-style: none;
+    }
+
+    .drop-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.12s ease;
+    }
+
+    .drop-menu a:hover {
+      background: #6D6D30;
+    }
+
+    /* Mostrar cuando el contenedor .dropdown tenga la clase .open */
+    .dropdown.open .drop-menu {
+      display: block;
+    }
+
+    /* ===== RESPONSIVE BÁSICO ===== */
+    @media (max-width: 760px) {
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .navbar { padding: 12px 16px; }
+      .drop-menu { top: 40px; left: auto; right: 0; min-width: 150px; }
+    }
+
+
+
+/* ----- PERFIL ----- */
+.carousel-title {
+  color: #ffffff;  
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.profile-container {
+  width: 100%;
+  padding: 60px 0;
+  background: #eeecec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+}
+
+.profile-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.profile-container img {
+  width: 350px;
+  height: auto;
+}
+
+.profile-info-box {
+  background: #6D6D30;
+  padding: 20px;
+  border-radius: 20px;
+  color: white;
+  max-width: 260px;
+}
+
+.profile-name {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+/* ===== BOTONES DE CONTACTO ===== */
+.contact-buttons {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-buttons a {
+  background: #c46633;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s ease;
+}
+
+.contact-buttons a:hover {
+  background: #6D6D30;
+}
+
+/* ----- CARRUSEL ----- */
+
+.carousel-section {
+  background: #c46633;
+  padding: 50px 0;
+  text-align: center;
+}
+
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  font-size: 48px;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.carousel-track-container {
+  width: 70%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform .5s ease;
+}
+
+.carousel-item {
+  min-width: 280px;
+  height: 280px;
+  object-fit: cover;
+  margin: 0 15px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+  background: #000000;
+  color: rgb(255, 255, 255);
+  padding: 10px 20px;
+  text-align: center;
+  margin-top: 0px;
+}
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.social-icons ion-icon {
+  font-size: 30px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.social-icons ion-icon:hover {
+  transform: scale(1.2);
+  color: #e4c2ff; /* color suave estilo collagers */
+}
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 850px) {
+  .profile-info-box {
+    right: 5%;
+    top: 10%;
+    width: 220px;
+  }
+
+  .profile-container img {
+    width: 200px;
+  }
+}
+
+@media(max-width: 650px) {
+  .profile-container {
+    height: auto;
+    flex-direction: column;
+    padding: 30px 0;
+  }
+
+  .profile-info-box {
+    position: relative;
+    right: 0;
+    top: 0;
+    margin-top: 20px;
+  }
+}
+/* ===== BOTONES DE CONTACTO (RESPONSIVOS) ===== */
+.contact-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-buttons a {
+  background: #c46633;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  min-width: 180px;
+  transition: .3s ease;
+  font-size: 1rem; /* Tamaño base del texto */
+}
+
+/* ===== BOTONES EN HOVER ===== */
+.contact-buttons a:hover {
+  background: #6D6D30;
+}
+
+/* ===== RESPONSIVE TEXTO ===== */
+
+/* Tablets medianas */
+@media (max-width: 850px) {
+  .contact-buttons a {
+    font-size: 0.5rem;  /* Reduce ligeramente */
+    min-width: 160px;
+  }
+}
+
+/* Celulares grandes */
+@media (max-width: 650px) {
+  .contact-buttons {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .contact-buttons a {
+    width: 85%;
+    font-size: 0.95rem; /* Ajuste óptimo */
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 430px) {
+  .contact-buttons a {
+    font-size: 0.8rem;  /* Para pantallas muy pequeñas */
+    padding: 10px 14px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ---------------- PERFIL ---------------- -->
+<section class="profile-container">
+
+    <div class="profile-content">
+
+        <img src="IMG/Fabi1.png" alt="persona">
+
+        <div class="profile-info-box">
+            <div class="profile-name">Fabiana Brito</div>
+            <p>
+                <h2>Habilidades:</h2>
+                <br>
+-	Atención al detalle y observación meticulosa.
+<br>
+-	Paciencia y disciplina en el proceso creativo.
+<br>
+-	Adaptabilidad a distintos estilos.
+ </p>
+            <br>
+
+           <div class="contact-buttons">
+    <a href="#">📧 britofabiana039
+      @gmail.com</a>
+    <br>
+    <a href="https://wa.me/573224189334" target="_blank">📱 3222327404</a>
+    <br>
+    <a href="https://drive.google.com/file/d/174xU_eAvn5tHevhR1DB7rlKYJWdaC1sz/view?usp=drivesdk" target="_blank">💼 Portafolio</a>
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ---------------- CARRUSEL ---------------- -->
+<section class="carousel-section">
+    <h2 class="carousel-title">Trabajos</h2>
+<br>
+    <div class="carousel-wrapper">
+        
+        <button class="arrow left" id="btn-left">&#10094;</button>
+
+        <div class="carousel-track-container">
+            <div class="carousel-track">
+                <img class="carousel-item" src="IMG/portada de libro.png" alt="">
+                             <img class="carousel-item" src="IMG/poster2.png" alt="">
+                <img class="carousel-item" src="IMG/posters.png" alt="">
+                                <img class="carousel-item" src="IMG/bosque.png" alt="">
+                     <img class="carousel-item" src="IMG/revista_.png" alt="">
+                                <img class="carousel-item" src="IMG/photobook.png" alt="">
+                                                  <img class="carousel-item" src="IMG/humedal.png" alt="">
+ </div>
+        </div>
+
+        <button class="arrow right" id="btn-right">&#10095;</button>
+
+    </div>
+</section>
+
+
+
+<!-- ---------------- FOOTER ---------------- -->
+<footer class="footer">
+      <img src="IMG/Favicon.png" alt="Descripción de la imagen" width="50" height="50">
+      <br>
+    <div class="cointaner">
+  <p>© 2025 Collagers. Todos los derechos reservados.</p>
+  <br>
+  <p>¡Fuimos, Somos y Seremos Collagers!</p>
+  <br>
+  <p>agenciacollagers@gmail.com</p>
+  <br>
+ <div class="social-icons">
+    <a href="https://www.instagram.com/agenciacollagers?igsh=N3B3NWdheTMzaXZo" target="_blank">
+      <ion-icon name="logo-instagram"></ion-icon>
+    </a>
+
+    <a href="https://wa.me/573222327404" target="_blank">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </a>
+
+    
+  </div>
+  </div>
+</footer>
+
+<!-- ---------------- JS CARRUSEL ---------------- -->
+<script>
+const track = document.querySelector(".carousel-track");
+const items = Array.from(track.children);
+
+const btnLeft = document.getElementById("btn-left");
+const btnRight = document.getElementById("btn-right");
+
+let index = 0;
+
+function updateCarousel() {
+    const itemWidth = items[0].getBoundingClientRect().width + 30;
+    track.style.transform = `translateX(-${index * itemWidth}px)`;
+}
+
+btnRight.addEventListener("click", () => {
+    index++;
+    if (index >= items.length) index = 0;
+    updateCarousel();
+});
+
+btnLeft.addEventListener("click", () => {
+    index--;
+    if (index < 0) index = items.length - 1;
+    updateCarousel();
+});
+/* -------------------------
+   MENU: active al hacer click
+   ------------------------- */
+ document.addEventListener('DOMContentLoaded', () => {
+      const dropdowns = document.querySelectorAll('.dropdown');
+      const navLinks = document.querySelectorAll('.nav-link');
+  
+
+      // Agregar click en los links normales para que marquen active visualmente
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          // NOTA: si realmente quieres navegar a otra página, no llames e.preventDefault()
+          // Aquí dejamos que navegue, pero si quieres ver el efecto sin salir, descomenta:
+          // e.preventDefault();
+          navLinks.forEach(l => l.classList.remove('active-link'));
+          link.classList.add('active-link');
+        });
+      });
+
+      // Abrir/cerrar dropdowns por click, y cerrar otros abiertos
+      dropdowns.forEach(drop => {
+        const btn = drop.querySelector('.drop-btn');
+
+        btn.addEventListener('click', (event) => {
+          event.stopPropagation(); // evita que el document click cierre inmediatamente
+          const isOpen = drop.classList.contains('open');
+
+          // cerrar todos antes
+          dropdowns.forEach(d => {
+            d.classList.remove('open');
+            const b = d.querySelector('.drop-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+
+          // si no estaba abierto, abrirlo
+          if (!isOpen) {
+            drop.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            drop.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // Cerrar dropdown si se hace click fuera
+      document.addEventListener('click', (e) => {
+        dropdowns.forEach(drop => {
+          if (drop.classList.contains('open')) {
+            // Si el click está fuera del dropdown, lo cerramos
+            if (!drop.contains(e.target)) {
+              drop.classList.remove('open');
+              const b = drop.querySelector('.drop-btn');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+      });
+
+      // Cerrar con ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dropdowns.forEach(drop => {
+            drop.classList.remove('open');
+            const b = drop.querySelector('.drop-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+    });
+
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

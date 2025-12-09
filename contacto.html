@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contáctanos - Collagers</title>
+
+<link rel="icon" href="IMG/Favicon.png">
+  <!-- MENÚ -->
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo">COLLAGERS</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="nosotras.html" class="nav-link">Nosotras</a></li>
+        <!-- PROYECTO (DESPLEGABLE POR CLIC) -->
+        <li class="dropdown" data-name="proyecto">
+          <button type="button" class="drop-btn" aria-expanded="false">Proyectos ▾</button>
+          <ul class="drop-menu" aria-label="submenu proyecto">
+            <li><a href="bakata.html">Bakatá</a></li>
+          </ul>
+        </li>
+        <li><a href="contacto.html" class="nav-link">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<style>
+/* =========================
+   MENÚ
+   ========================= */
+   * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, Arial; background: #faf9f8; color: #222; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000000;
+      padding: 14px 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 50;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: #ffffff;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      background: #c46633;
+    }
+
+    /* active visual cuando se hace click (clase .active-link) */
+    .nav-links a.active-link {
+      background: #c46633;
+      color: #ffffff;
+    }
+
+    /* ===== DROPDOWNS ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-menu {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      background: white;
+      min-width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+      padding: 8px0;
+      display: none; /* oculto por defecto */
+      z-index: 100;
+    }
+
+    .drop-menu li {
+      list-style: none;
+    }
+
+    .drop-menu a {
+      display: block;
+      padding: 10px 16px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.12s ease;
+    }
+
+    .drop-menu a:hover {
+      background: #6D6D30;
+    }
+
+    /* Mostrar cuando el contenedor .dropdown tenga la clase .open */
+    .dropdown.open .drop-menu {
+      display: block;
+    }
+
+    /* ===== RESPONSIVE BÁSICO ===== */
+    @media (max-width: 760px) {
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .navbar { padding: 12px 16px; }
+      .drop-menu { top: 40px; left: auto; right: 0; min-width: 150px; }
+    }
+
+/* =========================
+   ESTILOS GENERALES
+   ========================= */
+body {
+  margin: 0;
+  font-family: Inter, Arial;
+  background: #faf9f8;
+  color: #333;
+}
+
+/* =========================
+   SECCIÓN DE CONTACTO
+   ========================= */
+.contact-container {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.contact-box {
+  width: 80%;
+  max-width: 700px;
+  margin: auto;
+  background: #c46633;
+  padding: 30px;
+  border-radius: 18px;
+  color: white;
+  font-size: 20px;
+}
+
+.contact-box form {
+  margin-top: 25px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  width: 90%;
+  padding: 12px;
+  margin: 10px auto;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  display: block;
+}
+
+.contact-box button {
+  background: #6D6D30;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 17px;
+  transition: 0.3s;
+}
+
+.contact-box button:hover {
+  background: #8e8e4d;
+}
+
+/* ------- BOTONES DE CONTACTO ------- */
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;   /* <-- CENTRAR HORIZONTAL */
+  align-items: center;       /* <-- CENTRAR VERTICAL (si hay varias líneas) */
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;           /* Para que en mobile bajen a la siguiente fila */
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* Centra icono + texto dentro */
+  gap: 8px;
+  background: #6D6D30;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.contact-btn ion-icon {
+  font-size: 22px;
+  color: white;
+}
+
+/* Hover */
+.contact-btn:hover {
+  background: #c46633;
+  transform: scale(1.05);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .contact-btn {
+    width: 130px;
+    padding: 12px 8px;
+  }
+  .btn-title {
+    font-size: 14px;
+  }
+  .btn-sub {
+    font-size: 11px;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;   /* ← AQUÍ CAMBIADO A LA DERECHA */
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float ion-icon {
+  color: white;
+  font-size: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;  /* también a la derecha en móvil */
+  }
+  .whatsapp-float ion-icon {
+    font-size: 30px;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;   /* ← AQUÍ CAMBIADO A LA DERECHA */
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float ion-icon {
+  color: white;
+  font-size: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;  /* también a la derecha en móvil */
+  }
+  .whatsapp-float ion-icon {
+    font-size: 30px;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;   /* ← AQUÍ CAMBIADO A LA DERECHA */
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float ion-icon {
+  color: white;
+  font-size: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;  /* también a la derecha en móvil */
+  }
+  .whatsapp-float ion-icon {
+    font-size: 30px;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;   /* ← AQUÍ CAMBIADO A LA DERECHA */
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float ion-icon {
+  color: white;
+  font-size: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;  /* también a la derecha en móvil */
+  }
+  .whatsapp-float ion-icon {
+    font-size: 30px;
+  }
+}
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;   /* ← AQUÍ CAMBIADO A LA DERECHA */
+  background: #25D366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float ion-icon {
+  color: white;
+  font-size: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;  /* también a la derecha en móvil */
+  }
+  .whatsapp-float ion-icon {
+    font-size: 30px;
+  }
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 40px 0;
+}
+
+footer img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+footer .footer-socials {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+footer .footer-socials ion-icon {
+  font-size: 30px;
+  cursor: pointer;
+}
+/* ---------------- FOOTER ---------------- */
+.footer {
+  background: #000000;
+  color: rgb(255, 255, 255);
+  padding: 10px 20px;
+  text-align: center;
+  margin-top: 0px;
+}
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.social-icons ion-icon {
+  font-size: 30px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.social-icons ion-icon:hover {
+  transform: scale(1.2);
+  color: #e4c2ff; /* color suave estilo collagers */
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     CONTENEDOR PRINCIPAL
+     ========================= -->
+
+<div class="contact-container">
+
+  <h2>Contáctanos</h2>
+<br>
+  <div class="contact-box">
+      <p>Nos agrada saber tu opinión sobre nuestros servicios.</p>
+
+      <form id="contact-form">
+          <input type="text" name="nombre" placeholder="Nombre" required>
+          <input type="email" name="correo" placeholder="Correo" required>
+          <textarea name="mensaje" rows="5" placeholder="Escribe tu comentario..." required></textarea>
+
+          <button type="submit">Enviar</button>
+      </form>
+  </div>
+
+</div>
+
+<!-- =========================
+     REDES SOCIALES
+     ========================= -->
+<div class="contact-buttons">
+
+    <a href="tel:+573001112233" class="contact-btn">
+        <ion-icon name="call-outline"></ion-icon>
+        <div class="btn-text">
+            <span class="btn-title">¡Llámanos!</span>
+            <br>
+            <span class="btn-sub">3222327404</span>
+        </div>
+    </a>
+
+    <a href="mailto:agenciacollagers@gmail.com" class="contact-btn">
+        <ion-icon name="mail-outline"></ion-icon>
+        <div class="btn-text">
+            <span class="btn-title">¡Escríbenos!</span>
+            <br>
+            <span class="btn-sub">agenciacollagers
+@gmail.com</span>
+        </div>
+    </a>
+
+    <a href="https://www.google.com/maps/@4.6164006,-74.0921556,3a,75y,41.86h,90t/data=!3m7!1e1!3m5!1sPGQGdQn_BCRhYkTdMswRrQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DPGQGdQn_BCRhYkTdMswRrQ%26yaw%3D41.86!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D" class="contact-btn">
+        <ion-icon name="location-outline"></ion-icon>
+        <div class="btn-text">
+            <span class="btn-title">¡Ubícanos!</span>
+            <br>
+            <span class="btn-sub">Cl. 15 #3142, Bogotá</span>
+        </div>
+    </a>
+</div>
+</div>
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/573222327404" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chatear por WhatsApp">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+</a>
+
+<br>
+<!-- =========================
+     FOOTER
+     ========================= -->
+<footer class="footer">
+      <img src="IMG/Favicon.png" class="footer-logo">
+    <div class="cointaner">
+  <p>© 2025 Collagers. Todos los derechos reservados.</p>
+  <br>
+  <p>¡Fuimos, Somos y Seremos Collagers!</p>
+   <br>
+  <p>agenciacollagers@gmail.com</p>
+ <div class="social-icons">
+    <a href="https://www.instagram.com/agenciacollagers?igsh=N3B3NWdheTMzaXZo" target="_blank">
+      <ion-icon name="logo-instagram"></ion-icon>
+    </a>
+
+    <a href="https://wa.me/573222327404" target="_blank">
+      <ion-icon name="logo-whatsapp"></ion-icon>
+    </a>
+
+    
+  </div>
+  </div>
+</footer>
+<!-- ============================
+             SCRIPT
+=============================== -->
+<script>
+// NAVBAR SCROLL EFFECT
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector(".navbar");
+  window.scrollY > 50 ? nav.classList.add("scrolled") : nav.classList.remove("scrolled");
+});
+
+// DROPDOWNS
+document.querySelectorAll(".dropdown").forEach(drop => {
+  const btn = drop.querySelector(".drop-btn");
+  btn.addEventListener("click", () => {
+    drop.classList.toggle("open");
+  });
+});
+
+</script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
